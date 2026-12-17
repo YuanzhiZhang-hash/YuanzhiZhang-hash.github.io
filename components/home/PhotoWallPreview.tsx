@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { getAlbums, getAlbumPhotos } from "@/app/api";
+import home from "@/data/home.json";
 
 interface Photo {
   id: number;
@@ -13,7 +13,7 @@ interface Photo {
 
 export default function PhotoWallPreview() {
   const router = useRouter();
-  const [photos, setPhotos] = useState<Photo[]>([]);
+  const [photos, setPhotos] = useState<Photo[]>(home.desktop);
   const [currentIndex, setCurrentIndex] = useState(0);
   const startX = useRef(0);
   const endX = useRef(0);
@@ -21,18 +21,7 @@ export default function PhotoWallPreview() {
   const isDragging = useRef(false);
 
   useEffect(() => {
-    const isMobile = window.innerWidth < 768;
-    const targetTitle = isMobile ? "2" : "1";
-    getAlbums()
-      .then((albums) => {
-        const target = albums.find((a) => a.title === targetTitle) || albums.find(a => a.photo_count > 0) || albums[0];
-        if (!target) return;
-        return getAlbumPhotos(target.id);
-      })
-      .then((data) => {
-        if (data?.length) setPhotos(data.reverse());
-      })
-      .catch(() => {});
+    if (window.innerWidth < 768) setPhotos(home.mobile);
   }, []);
 
   useEffect(() => {
@@ -48,6 +37,7 @@ export default function PhotoWallPreview() {
     if (photos.length < 2) return;
     const next = (currentIndex + 1) % photos.length;
     const img = new Image();
+    img.fetchPriority = "low";
     img.src = photos[next].url;
   }, [currentIndex, photos]);
 
@@ -132,7 +122,7 @@ export default function PhotoWallPreview() {
       onMouseLeave={handlePointerUp}
     >
       {/* 只渲染当前一张图，通过 JS 预加载下一张，AnimatePresence 做交叉渐隐 */}
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         <motion.div
           key={photos[currentIndex].id}
           initial={{ opacity: 0 }}

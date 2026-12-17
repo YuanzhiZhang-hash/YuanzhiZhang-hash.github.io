@@ -27,6 +27,4 @@ export const siteConfig = {
   ],
   icpConfig: { name: "", link: "" },
   moeIcpConfig: { name: "", link: "" },
-  chatterTitle: "留言",
-  chatterDescription: "生活、技术、随想的碎片记录"
 };

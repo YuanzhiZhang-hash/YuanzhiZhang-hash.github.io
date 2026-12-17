@@ -1,74 +1,45 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import SearchBar from "@/components/ui/SearchBar";
 import ProfileCard from "@/components/home/ProfileCard";
-import FadeIn from "@/components/ui/FadeIn";
 
-const LatestPostsCarousel = dynamic(() => import("@/components/home/LatestPostsCarousel"), { ssr: false });
-const LatestChatterCarousel = dynamic(() => import("@/components/home/LatestChatterCarousel"), { ssr: false });
-const PhotoWallPreview = dynamic(() => import("@/components/home/PhotoWallPreview"), { ssr: false });
-const DailyQuote = dynamic(() => import("@/components/home/DailyQuote"), { ssr: false });
+import LatestPostsCarousel from "@/components/home/LatestPostsCarousel";
+import PhotoWallPreview from "@/components/home/PhotoWallPreview";
 const SiteDashboard = dynamic(() => import("@/components/widgets/SiteDashboard"), { ssr: false });
 
 export default function HomeClient({
   postCount,
-  chatterCount,
   photoCount,
 }: {
   postCount: number;
-  chatterCount: number;
   photoCount: number;
 }) {
   return (
     <div className="w-full max-w-6xl mx-auto py-6 md:py-12 px-4 sm:px-10 relative z-10">
-      {/* 搜索栏 */}
-      <FadeIn>
-        <div className="hidden md:block">
-          
-        </div>
-      </FadeIn>
-
       <main className="flex flex-col gap-4 md:gap-6 w-full">
-        {/* 个人信息 */}
-        <FadeIn delay={0.1}>
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 w-full items-stretch">
-            <div className="md:col-span-12 flex w-full">
-              <ProfileCard
-                postCount={postCount}
-                chatterCount={chatterCount}
-                photoCount={photoCount}
-              />
-            </div>
-          </div>
-        </FadeIn>
+        {/* 每日一句与个人信息 */}
+        <div>
+          <ProfileCard postCount={postCount} photoCount={photoCount} />
+        </div>
 
-        {/* 第二行：照片墙 + 文章 + 说说 + 每日一句 */}
-        <FadeIn delay={0.2}>
+        {/* 照片墙与最新文章 */}
+        <div>
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 w-full items-stretch">
             <div className="md:col-span-4 h-full">
               <PhotoWallPreview />
             </div>
-            <div className="md:col-span-8 flex flex-col gap-4 md:gap-6 h-full">
+            <div className="md:col-span-8 min-w-0">
               <LatestPostsCarousel />
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 flex-1 md:min-h-[220px] items-stretch">
-                <div className="md:col-span-8 h-full">
-                  <LatestChatterCarousel />
-                </div>
-                <div className="md:col-span-4 h-full flex">
-                  <DailyQuote />
-                </div>
-              </div>
             </div>
           </div>
-        </FadeIn>
+        </div>
 
         {/* 底部数据面板 */}
-        <FadeIn delay={0.25}>
+        <div>
           <div className="w-full">
             <SiteDashboard />
           </div>
-        </FadeIn>
+        </div>
       </main>
     </div>
   );

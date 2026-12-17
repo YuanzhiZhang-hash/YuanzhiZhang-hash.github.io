@@ -8,36 +8,8 @@ import { useTheme } from "@/components/providers/ThemeProvider";
 
 import SettingsPanel from "@/components/ui/SettingsPanel";
 import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
-import {
-  Home,
-  BookOpen,
-  MessageSquare,
-  Newspaper,
-  FolderGit2,
-  Users,
-  Camera,
-  Clock,
-  User,
-  Sun,
-  Moon,
-  Menu,
-  X,
-  Settings,
-  Bookmark,
-} from "lucide-react";
-
-const navLinks = [
-  { href: "/", label: "首页", icon: Home },
-  { href: "/posts", label: "文章", icon: BookOpen },
-  { href: "/moments", label: "说说", icon: MessageSquare },
-  { href: "/messages", label: "留言", icon: Newspaper },
-  { href: "/bookmark", label: "收藏夹", icon: Bookmark },
-  { href: "/projects", label: "项目", icon: FolderGit2 },
-  { href: "/friends", label: "友链", icon: Users },
-  { href: "/photowall", label: "照片墙", icon: Camera },
-  { href: "/timeline", label: "归档", icon: Clock },
-  { href: "/about", label: "关于", icon: User },
-];
+import { Sun, Moon, Menu, X, Settings } from "lucide-react";
+import { navLinks } from "@/components/layout/navigation";
 
 export default function Navbar() {
   const siteConfig = useSiteConfig();
@@ -193,7 +165,7 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
-            <Link
+            <Link prefetch={false}
               href="/"
               onClick={handleLogoClick}
               className={`flex items-center space-x-0.5 select-none ${easterEgg ? "animate-[spin_0.5s_ease-in-out_3]" : ""}`}
@@ -209,15 +181,16 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-1">
+            <div className="hidden lg:flex items-center whitespace-nowrap xl:gap-1">
               {navLinks.map((link) => {
                 const Icon = link.icon;
                 const isActive = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
                 return (
-                  <Link
+                  <Link prefetch={false}
                     key={link.href}
+                    aria-current={isActive ? "page" : undefined}
                     href={link.href}
-                    className={`relative px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-1.5 ${isActive
+                    className={`relative px-1.5 xl:px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-1.5 ${isActive
                         ? "text-sky-600 dark:text-sky-400"
                         : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                       }`}
@@ -277,8 +250,10 @@ export default function Navbar() {
               </div>
 
               <button
+                aria-label={isMobileMenuOpen ? "关闭导航" : "打开导航"}
+                aria-expanded={isMobileMenuOpen}
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors"
+                className="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors"
               >
                 {isMobileMenuOpen ? (
                   <X className="w-5 h-5" />
@@ -298,15 +273,16 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-x-0 top-16 z-40 glass-card rounded-none border-x-0 md:hidden"
+            className="fixed inset-x-0 top-16 z-40 glass-card rounded-none border-x-0 lg:hidden"
           >
-            <div className="p-4 space-y-1">
+            <div className="p-4 grid grid-cols-2 gap-1 max-h-[calc(100dvh-4rem)] overflow-y-auto">
               {navLinks.map((link) => {
                 const Icon = link.icon;
                 const isActive = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
                 return (
-                  <Link
+                  <Link prefetch={false}
                     key={link.href}
+                    aria-current={isActive ? "page" : undefined}
                     href={link.href}
                     onClick={() => setIsMobileMenuOpen(false)}
                     className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${isActive

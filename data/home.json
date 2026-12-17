@@ -1,0 +1,102 @@
+{
+  "posts": [
+    {
+      "id": 6,
+      "title": "11",
+      "slug": "1111",
+      "cover": "",
+      "description": "",
+      "reading_time": 2,
+      "views": 0,
+      "likes": 0,
+      "published_at": "2026-12-15T23:22:32.726908"
+    },
+    {
+      "id": 5,
+      "title": "Biorender机制模式图的制作",
+      "slug": "biorender机制模式图的制作",
+      "cover": "/optimized/61a2206bf365c2b264da.webp",
+      "description": "科研写作中的机制图绘制总结（科学逻辑可视化）",
+      "reading_time": 5,
+      "views": 3,
+      "likes": 0,
+      "published_at": "2026-11-26T18:58:07.260475"
+    },
+    {
+      "id": 4,
+      "title": "读《窄门》有感",
+      "slug": "读窄门有感",
+      "cover": "",
+      "description": "你们要努力进窄门",
+      "reading_time": 3,
+      "views": 4,
+      "likes": 0,
+      "published_at": "2026-11-12T00:17:38.335571"
+    },
+    {
+      "id": 3,
+      "title": "《毛泽东选集》心法SOP",
+      "slug": "毛泽东选集心法sop",
+      "cover": "",
+      "description": "一套从浅读毛选中体会到的可以用于个人成长与思考的决策模板（SOP）",
+      "reading_time": 10,
+      "views": 4,
+      "likes": 0,
+      "published_at": "2026-11-03T00:20:53.264667"
+    }
+  ],
+  "desktop": [
+    {
+      "id": 6,
+      "url": "/optimized/9e37f676285f940e15c4.webp",
+      "caption": "diogo-ferrer-imEo1vih-e0-unsplash"
+    },
+    {
+      "id": 5,
+      "url": "/optimized/0068c77b2689d703257b.webp",
+      "caption": "jeffrey-zhang-O7JMJz7SHA0-unsplash"
+    },
+    {
+      "id": 4,
+      "url": "/optimized/a9a2df882a4df0774d99.webp",
+      "caption": "paolo-santoriello-jJftn0CHtEU-unsplash"
+    },
+    {
+      "id": 3,
+      "url": "/optimized/591570980e3b6edf6afb.webp",
+      "caption": "yasin-onus-eRrp5uh5otU-unsplash"
+    },
+    {
+      "id": 2,
+      "url": "/optimized/39c12a66ced3ccf021c0.webp",
+      "caption": "anirban-banerjee-dh4cUbWGLvU-unsplash"
+    }
+  ],
+  "mobile": [
+    {
+      "id": 6,
+      "url": "/optimized/9e37f676285f940e15c4.webp",
+      "caption": "diogo-ferrer-imEo1vih-e0-unsplash"
+    },
+    {
+      "id": 5,
+      "url": "/optimized/0068c77b2689d703257b.webp",
+      "caption": "jeffrey-zhang-O7JMJz7SHA0-unsplash"
+    },
+    {
+      "id": 4,
+      "url": "/optimized/a9a2df882a4df0774d99.webp",
+      "caption": "paolo-santoriello-jJftn0CHtEU-unsplash"
+    },
+    {
+      "id": 3,
+      "url": "/optimized/591570980e3b6edf6afb.webp",
+      "caption": "yasin-onus-eRrp5uh5otU-unsplash"
+    },
+    {
+      "id": 2,
+      "url": "/optimized/39c12a66ced3ccf021c0.webp",
+      "caption": "anirban-banerjee-dh4cUbWGLvU-unsplash"
+    }
+  ]
+}

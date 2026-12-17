@@ -19,10 +19,7 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
     result = paginate(posts);
   } else if (route.startsWith("/api/posts/detail/")) result = data.posts.find((p:any) => p.id === Number(route.split("/").pop()));
   else if (route.startsWith("/api/posts/")) result = data.posts.find((p:any) => p.slug === route.slice(11));
-  else if (route === "/api/chatters/count") result = {count:data.chatters.length};
   else if (/\/comments/.test(route)) result = [];
-  else if (route === "/api/chatters") result = paginate(data.chatters);
-  else if (route.startsWith("/api/chatters/")) result = data.chatters.find((c:any) => c.id === Number(route.split("/").pop()));
   else if (route === "/api/albums") result = data.albums;
   else if (/^\/api\/albums\/\d+\/photos$/.test(route)) result = data.photos[route.split("/")[3]] || [];
   else if (route.startsWith("/api/albums/")) result = data.albums.find((a:any) => a.id === Number(route.split("/").pop()));

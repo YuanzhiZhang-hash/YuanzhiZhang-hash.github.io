@@ -3,31 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Home,
-  BookOpen,
-  MessageSquare,
-  Newspaper,
-  FolderGit2,
-  Users,
-  Camera,
-  Clock,
-  User,
-  Bookmark,
-} from "lucide-react";
-
-const navItems = [
-  { href: "/", label: "首页", icon: Home },
-  { href: "/posts", label: "文章", icon: BookOpen },
-  { href: "/moments", label: "说说", icon: MessageSquare },
-  { href: "/messages", label: "留言", icon: Newspaper },
-  { href: "/bookmark", label: "收藏夹", icon: Bookmark },
-  { href: "/projects", label: "项目", icon: FolderGit2 },
-  { href: "/friends", label: "友链", icon: Users },
-  { href: "/photowall", label: "照片墙", icon: Camera },
-  { href: "/timeline", label: "归档", icon: Clock },
-  { href: "/about", label: "关于", icon: User },
-];
+import { navLinks as navItems } from "@/components/layout/navigation";
 
 export default function RadialMenu() {
   const router = useRouter();

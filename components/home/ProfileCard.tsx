@@ -1,80 +1,76 @@
 "use client";
+import DailyQuote from "./DailyQuote";
 import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
 
 export default function ProfileCard({
   postCount = 0,
-  chatterCount = 0,
   photoCount = 0,
 }: {
   postCount?: number;
-  chatterCount?: number;
   photoCount?: number;
 }) {
   const siteConfig = useSiteConfig();
   return (
-    <div
-      className="home-profile-card rounded-3xl bg-white/40 dark:bg-slate-800/50 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-xl p-5 md:p-6 flex flex-col justify-between transition-all duration-700 group relative overflow-hidden w-full h-full min-h-[200px] md:min-h-[340px]"
-    >
-      <div className="flex items-start justify-between relative z-10">
-        <div className="flex items-center gap-4 md:gap-6">
-          <div className="flex-shrink-0">
-            <div className="w-16 h-16 md:w-24 md:h-24 rounded-full bg-gradient-to-tr from-sky-400 via-indigo-400 to-purple-400 p-[3px] shadow-lg transition-all duration-500 hover:shadow-xl hover:scale-110 hover:rotate-6 cursor-pointer">
-              <img
-                src={siteConfig.avatarUrl}
-                alt="avatar"
-                className="w-full h-full rounded-full object-cover bg-white dark:bg-slate-800"
-              />
+    <div className="home-profile-card grid grid-cols-1 md:grid-cols-2 rounded-3xl bg-white/50 dark:bg-slate-800/55 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-xl overflow-hidden w-full">
+      <div className="min-w-0 flex flex-col justify-between gap-5 p-5 md:p-6 lg:px-8">
+        <div className="flex items-start justify-between relative z-10">
+          <div className="flex items-center gap-4 lg:gap-6">
+            <div className="flex-shrink-0">
+              <div className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 rounded-full bg-gradient-to-tr from-sky-400 via-indigo-400 to-purple-400 p-[3px] shadow-lg transition-all duration-500 hover:shadow-xl hover:scale-110 hover:rotate-6 cursor-pointer">
+                <img
+                  src={siteConfig.avatarUrl}
+                  alt="avatar"
+                  className="w-full h-full rounded-full object-cover bg-white dark:bg-slate-800"
+                />
+              </div>
+            </div>
+            <div>
+              <h1 className="text-xl md:text-3xl font-bold text-slate-900 dark:text-white mb-1 md:mb-2 tracking-wider transition-colors duration-700">
+                {siteConfig.authorName}
+              </h1>
+              <p className="text-sm md:text-base text-slate-700 dark:text-slate-300 font-medium leading-relaxed max-w-md transition-colors duration-700">
+                {siteConfig.bio}
+              </p>
             </div>
           </div>
-          <div>
-            <h1 className="text-xl md:text-3xl font-bold text-slate-900 dark:text-white mb-1 md:mb-2 tracking-wider transition-colors duration-700">
-              {siteConfig.authorName}
-            </h1>
-            <p className="text-sm md:text-base text-slate-700 dark:text-slate-300 font-medium leading-relaxed max-w-md transition-colors duration-700">
-              {siteConfig.bio}
-            </p>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-4 lg:gap-6">
+            <StatItem
+              count={postCount}
+              label="文章"
+              color="text-indigo-600 dark:text-indigo-400"
+            />
+            <div className="w-px h-10 bg-slate-300/50 dark:bg-slate-700" />
+            <StatItem
+              count={photoCount}
+              label="照片"
+              color="text-pink-600 dark:text-pink-400"
+            />
+          </div>
+
+          <div className="flex gap-2 lg:gap-3 flex-wrap justify-end">
+            {siteConfig.social?.github && (
+              <SocialBtn type="github" url={siteConfig.social.github} />
+            )}
+            {siteConfig.social?.gitee && (
+              <SocialBtn type="gitee" url={siteConfig.social.gitee} />
+            )}
+            {siteConfig.social?.email && (
+              <SocialBtn type="email" url={`mailto:${siteConfig.social.email}`} />
+            )}
+            {siteConfig.social?.qq && (
+              <SocialBtn type="qq" url={`tencent://message/?uin=${siteConfig.social.qq}`} />
+            )}
+            {siteConfig.social?.wechat && (
+              <SocialBtn type="wechat" />
+            )}
           </div>
         </div>
       </div>
-
-      <div className="flex flex-col md:flex-row items-end md:items-center justify-between mt-4 md:mt-8 gap-4 md:gap-6 relative z-10">
-        <div className="flex gap-6 w-full md:w-auto justify-around md:justify-start">
-          <StatItem
-            count={postCount}
-            label="文章"
-            color="text-indigo-600 dark:text-indigo-400"
-          />
-          <div className="w-px h-10 bg-slate-300/50 dark:bg-slate-700 hidden md:block" />
-          <StatItem
-            count={chatterCount}
-            label="说说"
-            color="text-purple-600 dark:text-purple-400"
-          />
-          <div className="w-px h-10 bg-slate-300/50 dark:bg-slate-700 hidden md:block" />
-          <StatItem
-            count={photoCount}
-            label="照片"
-            color="text-pink-600 dark:text-pink-400"
-          />
-        </div>
-
-        <div className="flex gap-3 flex-wrap justify-end">
-          {siteConfig.social?.github && (
-            <SocialBtn type="github" url={siteConfig.social.github} />
-          )}
-          {siteConfig.social?.gitee && (
-            <SocialBtn type="gitee" url={siteConfig.social.gitee} />
-          )}
-          {siteConfig.social?.email && (
-            <SocialBtn type="email" url={`mailto:${siteConfig.social.email}`} />
-          )}
-          {siteConfig.social?.qq && (
-            <SocialBtn type="qq" url={`tencent://message/?uin=${siteConfig.social.qq}`} />
-          )}
-          {siteConfig.social?.wechat && (
-            <SocialBtn type="wechat" />
-          )}
-        </div>
+      <div className="flex min-w-0 mx-5 md:mx-0 md:my-6 py-4 md:py-0 md:px-6 lg:px-8 border-t md:border-t-0 md:border-l border-slate-500/20 dark:border-white/15">
+        <DailyQuote />
       </div>
     </div>
   );

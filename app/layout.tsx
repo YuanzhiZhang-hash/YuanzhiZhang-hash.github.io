@@ -13,7 +13,6 @@ import RadialMenu from "@/components/ui/RadialMenu";
 import MouseTrail from "@/components/ui/MouseTrail";
 import SeasonalEffect from "@/components/ui/SeasonalEffect";
 import KiraSparkle from "@/components/ui/KiraSparkle";
-import WelcomeScreen from "@/components/layout/WelcomeScreen";
 import VisitorTracker from "@/components/layout/VisitorTracker";
 import { loadSiteConfig } from "@/lib/site-config";
 import { SiteConfigProvider } from "@/components/providers/SiteConfigProvider";
@@ -47,7 +46,6 @@ export default async function RootLayout({
         <SiteConfigProvider initialConfig={config}>
         <ThemeProvider>
           <EffectProvider>
-            <WelcomeScreen />
             <BackgroundProvider>
               <ToastProvider>
                   <BackgroundRenderer />

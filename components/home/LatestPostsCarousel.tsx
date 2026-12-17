@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { BookOpen, Clock, Eye, Heart } from "lucide-react";
-import { getPosts, type PostItem } from "@/app/api";
+import home from "@/data/home.json";
 import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
 
 function relativeDate(dateStr: string | null): string {
@@ -21,13 +21,10 @@ function relativeDate(dateStr: string | null): string {
 
 export default function LatestPostsCarousel() {
   const siteConfig = useSiteConfig();
-  const [posts, setPosts] = useState<PostItem[]>([]);
-
-  useEffect(() => {
-    getPosts({ status: "published", page: 1, size: 4 })
-      .then(setPosts)
-      .catch(() => { });
-  }, []);
+  const posts = home.posts;
+  const [ready,setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const date = (value:string | null) => ready ? relativeDate(value) : value?.slice(0,10);
 
   if (!posts.length) {
     return (
@@ -42,11 +39,11 @@ export default function LatestPostsCarousel() {
   const rest = posts.slice(1);
 
   return (
-    <div className="flex flex-col gap-3 h-full">
+    <div className="flex flex-col gap-3 md:gap-4 h-full">
       {/* Hero 大图 */}
-      <Link
+      <Link prefetch={false}
         href={`/posts/${hero.slug}`}
-        className="relative flex-1 min-h-[160px] md:min-h-[160px] rounded-3xl overflow-hidden group cursor-pointer"
+        className="relative flex-1 min-h-[208px] md:min-h-[280px] lg:min-h-[300px] rounded-3xl overflow-hidden group cursor-pointer"
       >
         <Image
           src={hero.cover || siteConfig.defaultPostCover}
@@ -56,7 +53,7 @@ export default function LatestPostsCarousel() {
           sizes="(max-width: 768px) 100vw, 66vw"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
         {/* 底部信息 */}
         <div className="absolute bottom-0 left-0 right-0 p-5">
@@ -66,8 +63,8 @@ export default function LatestPostsCarousel() {
           <p className="text-white/70 text-sm line-clamp-1 mb-2">
             {hero.description}
           </p>
-          <div className="flex items-center gap-4 text-white/50 text-xs">
-            <span>{relativeDate(hero.published_at)}</span>
+          <div className="flex items-center gap-4 text-white/80 text-xs">
+            <span>{date(hero.published_at)}</span>
             <span className="flex items-center gap-1">
               <Clock className="w-3 h-3" /> {hero.reading_time} 分钟
             </span>
@@ -83,27 +80,27 @@ export default function LatestPostsCarousel() {
 
       {/* 小卡片行 */}
       {rest.length > 0 && (
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 gap-2 md:gap-3">
           {rest.map((post) => (
-            <Link
+            <Link prefetch={false}
               key={post.id}
               href={`/posts/${post.slug}`}
-              className="relative rounded-2xl overflow-hidden group cursor-pointer h-[80px]"
+              className="relative rounded-2xl overflow-hidden group cursor-pointer h-32 md:h-[152px] lg:h-[180px]"
             >
               <Image
                 src={post.cover || siteConfig.defaultPostCover}
                 alt={post.title}
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
-                sizes="200px"
+                sizes="(max-width: 767px) 33vw, (max-width: 1152px) 22vw, 228px"
               />
-              <div className="absolute inset-0 bg-black/40 group-hover:bg-black/30 transition-colors duration-300" />
-              <div className="absolute inset-0 p-3 flex flex-col justify-end">
-                <h4 className="text-xs font-bold text-white line-clamp-1">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
+              <div className="absolute inset-0 p-2 md:p-3 lg:p-4 flex flex-col justify-end gap-1.5">
+                <h4 className="text-xs md:text-sm lg:text-base leading-snug font-bold text-white line-clamp-3 lg:line-clamp-2 break-words">
                   {post.title}
                 </h4>
-                <span className="text-[10px] text-white/50">
-                  {relativeDate(post.published_at)}
+                <span className="text-[10px] md:text-xs text-white/80">
+                  {date(post.published_at)}
                 </span>
               </div>
             </Link>

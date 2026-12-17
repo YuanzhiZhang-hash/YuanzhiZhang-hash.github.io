@@ -23,7 +23,7 @@ export function useBackground() {
 
 export function BackgroundProvider({ children }: { children: ReactNode }) {
   const siteConfig = useSiteConfig();
-  const [bgImage, setBgImage] = useState("");
+  const [bgImage, setBgImage] = useState(siteConfig.bgImages.at(-1) || "");
   const [bgBlur, setBgBlur] = useState(20);
   const [mounted, setMounted] = useState(false);
 
@@ -53,7 +53,7 @@ export function BackgroundProvider({ children }: { children: ReactNode }) {
     }
   }, [bgBlur, mounted]);
 
-  if (!mounted) return null;
+
 
   return (
     <BackgroundContext.Provider value={{ bgImage, bgBlur, setBgImage, setBgBlur }}>

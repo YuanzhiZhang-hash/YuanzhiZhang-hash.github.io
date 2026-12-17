@@ -56,6 +56,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { getPostBySlug, likePost, type PostDetail } from "@/app/api";
+import { topicForPost } from "@/components/layout/navigation";
 import ReadingProgress from "@/components/ui/ReadingProgress";
 import PostComments from "@/components/posts/PostComments";
 
@@ -170,11 +171,11 @@ export default function PostDetailPage() {
         transition={{ duration: 0.3 }}
       >
         <Link
-          href="/posts"
+          href={`/topics/${topicForPost(post).key}`}
           className="inline-flex items-center gap-1.5 text-sm md:text-base text-slate-500 hover:text-sky-500 transition-colors mb-4 md:mb-8"
         >
           <ArrowLeft className="w-3.5 h-3.5 md:w-4 md:h-4" />
-          返回文章列表
+          返回{topicForPost(post).label}
         </Link>
       </motion.div>
 
@@ -364,7 +365,7 @@ export default function PostDetailPage() {
             <div
               className="post-content prose prose-sm sm:prose-base md:prose-lg dark:prose-invert max-w-none text-slate-800 dark:text-slate-200 leading-relaxed"
               onClick={handleContentClick}
-              dangerouslySetInnerHTML={{ __html: marked.parse(post.content) as string }}
+              dangerouslySetInnerHTML={{ __html: (marked.parse(post.content) as string).replace(/<img /g, '<img loading="lazy" decoding="async" ') }}
             />
           </div>
         </div>
