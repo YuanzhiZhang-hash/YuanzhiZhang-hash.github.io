@@ -1,4 +1,7 @@
 "use client";
+import { useState } from "react";
+import Link from "next/link";
+import ProfileDialog, { type ProfilePanel } from "./ProfileDialog";
 import DailyQuote from "./DailyQuote";
 import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
 
@@ -10,6 +13,8 @@ export default function ProfileCard({
   photoCount?: number;
 }) {
   const siteConfig = useSiteConfig();
+  const [panel, setPanel] = useState<ProfilePanel | null>(null);
+  const statClass = "group/stat flex flex-col items-center justify-center min-w-11 min-h-12 px-1 rounded-xl cursor-pointer transition-colors hover:bg-white/30 dark:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-sky-500";
   return (
     <div className="home-profile-card grid grid-cols-1 md:grid-cols-2 rounded-3xl bg-white/50 dark:bg-slate-800/55 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-xl overflow-hidden w-full">
       <div className="min-w-0 flex flex-col justify-between gap-5 p-5 md:p-6 lg:px-8">
@@ -36,18 +41,15 @@ export default function ProfileCard({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-4 lg:gap-6">
-            <StatItem
-              count={postCount}
-              label="文章"
-              color="text-indigo-600 dark:text-indigo-400"
-            />
+          <div className="flex items-center gap-2 lg:gap-3">
+            <button type="button" aria-haspopup="dialog" title="选择文章分类"
+              onClick={() => setPanel("articles")} className={statClass}>
+              <StatItem count={postCount} label="文章" color="text-indigo-600 dark:text-indigo-400" />
+            </button>
             <div className="w-px h-10 bg-slate-300/50 dark:bg-slate-700" />
-            <StatItem
-              count={photoCount}
-              label="照片"
-              color="text-pink-600 dark:text-pink-400"
-            />
+            <Link href="/photowall" prefetch={false} title="查看照片墙" className={statClass}>
+              <StatItem count={photoCount} label="照片" color="text-pink-600 dark:text-pink-400" />
+            </Link>
           </div>
 
           <div className="flex gap-2 lg:gap-3 flex-wrap justify-end">
@@ -58,13 +60,13 @@ export default function ProfileCard({
               <SocialBtn type="gitee" url={siteConfig.social.gitee} />
             )}
             {siteConfig.social?.email && (
-              <SocialBtn type="email" url={`mailto:${siteConfig.social.email}`} />
+              <SocialBtn type="email" onClick={() => setPanel("email")} />
             )}
             {siteConfig.social?.qq && (
               <SocialBtn type="qq" url={`tencent://message/?uin=${siteConfig.social.qq}`} />
             )}
             {siteConfig.social?.wechat && (
-              <SocialBtn type="wechat" />
+              <SocialBtn type="wechat" onClick={() => setPanel("wechat")} />
             )}
           </div>
         </div>
@@ -72,6 +74,7 @@ export default function ProfileCard({
       <div className="flex min-w-0 mx-5 md:mx-0 md:my-6 py-4 md:py-0 md:px-6 lg:px-8 border-t md:border-t-0 md:border-l border-slate-500/20 dark:border-white/15">
         <DailyQuote />
       </div>
+      {panel && <ProfileDialog panel={panel} onClose={() => setPanel(null)} />}
     </div>
   );
 }
@@ -86,26 +89,25 @@ function StatItem({
   color: string;
 }) {
   return (
-    <div className="text-center group/stat">
-      <div
+    <>
+      <span
         className={`text-xl md:text-2xl font-black ${color} transition-transform group-hover/stat:scale-110`}
       >
         {count}
-      </div>
-      <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+      </span>
+      <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
         {label}
-      </div>
-    </div>
+      </span>
+    </>
   );
 }
 
 function SocialBtn({
   type,
   url,
-}: {
-  type: string;
-  url?: string;
-}) {
+  onClick,
+}: { type: "email" | "wechat"; onClick: () => void; url?: never }
+  | { type: "github" | "gitee" | "qq"; url: string; onClick?: never }) {
   const getIcon = () => {
     switch (type) {
       case "github":
@@ -134,8 +136,9 @@ function SocialBtn({
         );
       case "wechat":
         return (
-          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M8.5 13.5c-3.59 0-6.5-2.42-6.5-5.4 0-2.98 2.91-5.4 6.5-5.4s6.5 2.42 6.5 5.4c0 2.98-2.91 5.4-6.5 5.4zm7.5 7.8c-2.76 0-5-2.02-5-4.5 0-2.48 2.24-4.5 5-4.5s5 2.02 5 4.5c0 2.48-2.24 4.5-5 4.5z" />
+          <svg aria-hidden className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" fillRule="evenodd">
+            <path d="M10 2C5 2 1 5.2 1 9.2c0 2.2 1.2 4.2 3.3 5.6L3.5 18l3.7-2a12 12 0 0 0 2.1.4 7.5 7.5 0 0 1-.2-1.7C9.1 11 12.7 8 17 8l1.8.2C18.2 4.7 14.5 2 10 2ZM6 7a1.1 1.1 0 1 0 2.2 0A1.1 1.1 0 0 0 6 7Zm6 0a1.1 1.1 0 1 0 2.2 0A1.1 1.1 0 0 0 12 7Z" />
+            <path d="M16.8 9.4c-3.6 0-6.6 2.4-6.6 5.5s3 5.5 6.6 5.5c.8 0 1.5-.1 2.2-.3l2.9 1.6-.7-2.7c1.4-1 2.2-2.5 2.2-4.1 0-3.1-3-5.5-6.6-5.5ZM13.7 13.4a.9.9 0 1 0 1.8 0 .9.9 0 0 0-1.8 0Zm4.3 0a.9.9 0 1 0 1.8 0 .9.9 0 0 0-1.8 0Z" />
           </svg>
         );
       default:
@@ -143,20 +146,15 @@ function SocialBtn({
     }
   };
 
-  const content = (
-    <div
-      className="w-10 h-10 rounded-xl bg-white/50 dark:bg-slate-700/50 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:scale-125 hover:-translate-y-1 transition-all duration-300 border border-white/40 dark:border-white/10 shadow-sm"
-      title={type}
-    >
+  const label = { email: "邮箱", wechat: "微信", github: "GitHub", gitee: "Gitee", qq: "QQ" }[type];
+  const className = "size-11 rounded-xl bg-white/50 dark:bg-slate-700/50 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:-translate-y-1 hover:bg-white/75 dark:hover:bg-slate-600/70 transition-all border border-white/40 dark:border-white/10 shadow-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-sky-500";
+  return onClick ? (
+    <button type="button" title={label} aria-label={label} aria-haspopup="dialog" className={className} onClick={onClick}>
       {getIcon()}
-    </div>
-  );
-
-  return url ? (
-    <a href={url} target="_blank" rel="noopener noreferrer">
-      {content}
-    </a>
+    </button>
   ) : (
-    content
+    <a href={url} title={label} aria-label={label} className={className} target="_blank" rel="noopener noreferrer">
+      {getIcon()}
+    </a>
   );
 }
