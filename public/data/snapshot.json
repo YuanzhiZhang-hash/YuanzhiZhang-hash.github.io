@@ -177,8 +177,8 @@
   ],
   "categories": [
     {
-      "id": 1,
       "description": "",
+      "id": 1,
       "post_count": 1,
       "updated_at": "2026-10-28T23:49:41.303268",
       "name": "生活随笔",
@@ -187,8 +187,8 @@
       "created_at": "2026-10-28T23:49:41.303268"
     },
     {
-      "id": 2,
       "description": "记录读书时的所想所悟",
+      "id": 2,
       "post_count": 3,
       "updated_at": "2026-10-30T17:26:20.507809",
       "name": "读万卷书而有感",
@@ -197,8 +197,8 @@
       "created_at": "2026-10-30T17:26:20.507809"
     },
     {
-      "id": 3,
       "description": "出门旅游啦!",
+      "id": 3,
       "post_count": 1,
       "updated_at": "2026-10-30T17:27:21.108997",
       "name": "行万里路而有见",
@@ -207,8 +207,8 @@
       "created_at": "2026-10-30T17:27:21.108997"
     },
     {
-      "id": 4,
       "description": "科研小白的学习记录",
+      "id": 4,
       "post_count": 2,
       "updated_at": "2026-10-30T17:28:14.904952",
       "name": "科研日常",
@@ -221,65 +221,85 @@
     {
       "title": "生活相册",
       "description": "暂用项目自带图片，可在后台删除并上传自己的照片。",
-      "photo_count": 5,
+      "photo_count": 7,
       "created_at": "2026-10-28T23:49:41.314992",
-      "id": 1,
       "cover": "/images/36.webp",
+      "id": 1,
       "sort": 0,
-      "updated_at": "2026-10-30T17:04:01.279700"
+      "updated_at": "2026-12-18T22:15:48.695190"
     }
   ],
   "photos": {
     "1": [
       {
         "album_id": 1,
-        "url": "/uploads/29896a0b3b45455591270fc17c624516.jpg",
-        "orientation": "landscape",
-        "created_at": "2026-10-30T17:03:59.114662",
-        "caption": "anirban-banerjee-dh4cUbWGLvU-unsplash",
-        "id": 2,
-        "sort": 0,
-        "preview": "/optimized/39c12a66ced3ccf021c0.webp"
-      },
-      {
-        "album_id": 1,
-        "url": "/uploads/6ad37a0b0ff14b0cb918b6056f2022cf.jpg",
+        "url": "/uploads/793c01083c2848a0872ae853fd58bbad.jpg",
         "orientation": "portrait",
-        "created_at": "2026-10-30T17:03:59.112662",
-        "caption": "yasin-onus-eRrp5uh5otU-unsplash",
-        "id": 3,
-        "sort": 0,
-        "preview": "/optimized/591570980e3b6edf6afb.webp"
-      },
-      {
-        "album_id": 1,
-        "url": "/uploads/3f6e480f2b924411b359efecf154dbbf.jpg",
-        "orientation": "landscape",
-        "created_at": "2026-10-30T17:03:59.147882",
-        "caption": "paolo-santoriello-jJftn0CHtEU-unsplash",
+        "created_at": "2026-12-18T22:15:05.342869",
+        "caption": "29f44596c9019c38d9cb66c6b16e7c3d",
         "id": 4,
         "sort": 0,
-        "preview": "/optimized/a9a2df882a4df0774d99.webp"
+        "preview": "/optimized/df94924afa77c32b52a9.webp"
       },
       {
         "album_id": 1,
-        "url": "/uploads/3fd9844d16c84622b8129619986e593a.jpg",
+        "url": "/uploads/e88ca4727954498b8dd9f1a8a4490b91.jpg",
         "orientation": "landscape",
-        "created_at": "2026-10-30T17:03:59.200881",
-        "caption": "jeffrey-zhang-O7JMJz7SHA0-unsplash",
+        "created_at": "2026-12-18T22:15:06.562170",
+        "caption": "55bfb2f443c51811763de7080edcfb6b",
         "id": 5,
         "sort": 0,
-        "preview": "/optimized/0068c77b2689d703257b.webp"
+        "preview": "/optimized/1350a116051a6a7bcd51.webp"
       },
       {
         "album_id": 1,
-        "url": "/uploads/8106fa5e377343b9aad1244bab4bd516.jpg",
+        "url": "/uploads/0b81605dd0b14bb69e1043928e67b1cf.jpg",
         "orientation": "landscape",
-        "created_at": "2026-10-30T17:03:59.300682",
-        "caption": "diogo-ferrer-imEo1vih-e0-unsplash",
+        "created_at": "2026-12-18T22:15:08.255217",
+        "caption": "09da4a4abebd0c45e698429791abb7fd",
         "id": 6,
         "sort": 0,
-        "preview": "/optimized/9e37f676285f940e15c4.webp"
+        "preview": "/optimized/7dbfc290ac33b24f7538.webp"
+      },
+      {
+        "album_id": 1,
+        "url": "/uploads/9476e65121684c1199f200be0de3e056.jpg",
+        "orientation": "portrait",
+        "created_at": "2026-12-18T22:15:09.437798",
+        "caption": "7ef0f89185015ace9a56001f8c8a2e07",
+        "id": 7,
+        "sort": 0,
+        "preview": "/optimized/219be60cf398942ec2b8.webp"
+      },
+      {
+        "album_id": 1,
+        "url": "/uploads/1dc7fd954e174a1b8b637e934b824ad3.jpg",
+        "orientation": "landscape",
+        "created_at": "2026-12-18T22:15:14.003126",
+        "caption": "94c843c642f4372f1f1e9b6517294e1c",
+        "id": 8,
+        "sort": 0,
+        "preview": "/optimized/17dfcbd7a20cf3f43bcd.webp"
+      },
+      {
+        "album_id": 1,
+        "url": "/uploads/8f19fd0a6c9a4d98824195e37ab9c897.jpg",
+        "orientation": "landscape",
+        "created_at": "2026-12-18T22:15:15.022177",
+        "caption": "6190dad1f72430c652e36fdfef357a77",
+        "id": 9,
+        "sort": 0,
+        "preview": "/optimized/976346d945dca4ef46de.webp"
+      },
+      {
+        "album_id": 1,
+        "url": "/uploads/d5b9efcb44114c4e8746996896222887.jpg",
+        "orientation": "portrait",
+        "created_at": "2026-12-18T22:15:18.567278",
+        "caption": "c6c998d80b7ab4335147e93928252ee4",
+        "id": 10,
+        "sort": 0,
+        "preview": "/optimized/bff261eca449a1768590.webp"
       }
     ]
   },
